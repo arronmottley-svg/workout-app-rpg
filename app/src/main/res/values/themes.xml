@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.WorkoutRPG" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
