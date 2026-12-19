@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
@@ -60,7 +61,7 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Hi, ${player.name}!", fontSize = 28.sp, fontWeight = FontWeight.Black)
+            Text("Hi, ${player.name}!", fontSize = 24.sp, fontWeight = FontWeight.Black)
         }
         item { LevelCard(totalXp = player.totalXp) }
         item {
@@ -145,11 +146,18 @@ private fun QuestCard(workout: Workout, onStart: () -> Unit) {
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(workout.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text("${workout.exercises.size} exercises · about ${workout.minutes} min")
-            workout.exercises.forEach { Text("• ${it.name}", style = MaterialTheme.typography.bodyMedium) }
-            Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text("Start quest") }
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(workout.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(
+                "${workout.exercises.size} exercises · about ${workout.minutes} min",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            workout.exercises.forEach { Text("• ${it.name}", style = MaterialTheme.typography.bodySmall) }
+            Button(
+                onClick = onStart,
+                modifier = Modifier.fillMaxWidth().padding(top = 6.dp).height(40.dp),
+                contentPadding = PaddingValues(0.dp),
+            ) { Text("Start quest") }
         }
     }
 }
